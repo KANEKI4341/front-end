@@ -1,0 +1,460 @@
+/* ---------- Formulario Crear / Editar producto ---------- */
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.campo_ancho {
+    grid-column: 1 / -1;
+}
+
+.campo label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.campo input,
+.campo select {
+    height: 42px;
+    padding: 0 12px;
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.campo input:focus,
+.campo select:focus {
+    outline: none;
+    border-color: var(--green-700);
+    box-shadow: 0 0 0 3px var(--green-100);
+}
+
+.campo_error {
+    min-height: 0;
+    font-size: 12px;
+    color: var(--red-600);
+}
+
+/* campo con error */
+.campo.tiene_error input,
+.campo.tiene_error select {
+    border-color: var(--red-600);
+    background: var(--red-100);
+}
+
+/* ---------- Distribución del formulario ---------- */
+
+.form_grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 16px;
+}
+
+.form_grid_page {
+    gap: 16px 22px;
+}
+
+/* ---------- Volver a productos ---------- */
+
+.back_link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    color: var(--green-700);
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.back_link:hover {
+    text-decoration: underline;
+}
+
+.page_head_simple {
+    margin-bottom: 20px;
+}
+
+/* ---------- Tarjeta principal del formulario ---------- */
+
+.form_card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+.form_main {
+    padding: 24px 24px 20px;
+}
+
+.form_section_head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.form_section_head h2 {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.req_note {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.form_hint {
+    margin-top: 22px;
+    font-size: 11.5px;
+    color: var(--muted);
+}
+
+/* ---------- Panel de fotografía ---------- */
+
+.photo_panel {
+    padding: 24px;
+    border-left: 1px solid var(--line);
+    margin: 0;
+    min-width: 0;
+}
+
+.photo_panel h2 {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.photo_panel_sub {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* ---------- Vista previa de la fotografía ---------- */
+
+.preview {
+    position: relative;
+    margin-top: 14px;
+    aspect-ratio: 4 / 3;
+    border-radius: 9px;
+    overflow: hidden;
+    background: #d9d4cc;
+}
+
+.preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo_upload_card {
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--white);
+}
+
+.photo_upload_card h2 {
+    color: var(--green-900);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.foto_vacia {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 24px 12px;
+    border: 1.5px dashed #b8c9c0;
+    border-radius: 10px;
+    background: var(--green-50);
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+.foto_vacia strong {
+    color: var(--green-900);
+    font-size: 13px;
+}
+
+.foto_upload_icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 4px;
+    border-radius: 50%;
+    background: var(--green-100);
+    color: var(--green-700);
+}
+
+.foto_upload_icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.foto_cargada .preview {
+    margin-top: 14px;
+}
+
+.foto_nombre {
+    margin-top: 10px;
+    overflow: hidden;
+    color: var(--green-900);
+    font-size: 12px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.foto_requisitos {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 10.5px;
+    line-height: 1.5;
+}
+
+.foto_acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.foto_acciones .btn,
+.foto_vacia .btn {
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 12px;
+}
+
+.foto_input_hidden {
+    margin-top: 8px;
+}
+
+.preview_badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--green-700);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* ---------- Archivo seleccionado ---------- */
+
+.file_row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+.file_row_name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.file_row_actions {
+    display: flex;
+    gap: 12px;
+    flex: none;
+}
+
+/* ---------- Botones de archivo ---------- */
+
+.link_btn {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.link_btn_green {
+    color: var(--green-700);
+}
+
+.link_btn_red {
+    color: var(--red-600);
+}
+
+.link_btn:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Barra de progreso ---------- */
+
+.progress {
+    height: 4px;
+    margin-top: 8px;
+    border-radius: 4px;
+    background: var(--line);
+    overflow: hidden;
+}
+
+.progress_bar {
+    width: 0;
+    height: 100%;
+    background: var(--green-700);
+    transition: width .15s linear;
+}
+
+/* ---------- Zona para subir fotografía ---------- */
+
+.dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-top: 14px;
+    padding: 22px 12px;
+    text-align: center;
+    cursor: pointer;
+    border: 1.5px dashed #b8c9c0;
+    border-radius: 12px;
+    background: var(--green-50);
+    color: var(--muted);
+    font-size: 12px;
+    transition: border-color .15s, background .15s;
+}
+
+.dropzone:hover,
+.dropzone.is-drag {
+    border-color: var(--green-700);
+    background: var(--green-100);
+}
+
+.dropzone:focus-within {
+    outline: 2px solid var(--green-700);
+    outline-offset: 2px;
+}
+
+.dropzone strong {
+    color: var(--green-900);
+    font-size: 13px;
+}
+
+.dropzone small {
+    font-size: 11px;
+}
+
+/* ---------- Mensajes de estado ---------- */
+
+.notice {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--green-100);
+    color: var(--green-700);
+    font-size: 12px;
+}
+
+.notice_error {
+    background: var(--red-100);
+    color: var(--red-600);
+}
+
+/* ---------- Pie del formulario ---------- */
+
+.form_foot {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0 24px;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+}
+
+.form_foot p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.form_foot p.is-ok {
+    color: var(--green-700);
+    font-weight: 600;
+}
+
+.form_foot p.is-error {
+    color: var(--red-600);
+    font-weight: 600;
+}
+
+.form_foot_btns {
+    display: flex;
+    gap: 10px;
+    flex: none;
+}
+
+.form_foot_btns .btn_primary {
+    height: 40px;
+}
+
+/* ---------- TABLET (hasta 900px): foto debajo del formulario ---------- */
+
+@media (max-width: 900px) {
+    .form_card {
+        grid-template-columns: 1fr;
+    }
+
+    .photo_panel {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+    }
+}
+
+/* ---------- CELULAR (hasta 640px) ---------- */
+
+@media (max-width: 640px) {
+    .form_grid,
+    .form_grid_page {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .form_main,
+    .photo_panel {
+        padding: 18px 16px;
+    }
+
+    .form_foot {
+        flex-direction: column;
+        align-items: stretch;
+        margin: 0 16px;
+    }
+
+    .form_foot_btns {
+        flex-direction: column-reverse;
+    }
+
+    .form_foot_btns .btn {
+        width: 100%;
+    }
+}

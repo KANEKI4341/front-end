@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Productos · Paso Zapatería</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/stylesCreate.css">
+    <link rel="stylesheet" href="css/app.css">
+</head>
+
+<body>
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar_top">
+                <a href="app.html" class="marca">
+                    <span class="nombre_marca">paso.</span>
+                    <br>
+                    <span class="tag_marca">Zapatería</span>
+                </a>
+            </div>
+
+            <p class="sidebar_label">Mi negocio</p>
+
+            <nav>
+                <ul class="nav">
+                    <li><a class="nav_link is-active" href="app.html">Productos</a></li>
+                </ul>
+            </nav>
+
+            <div class="tip">
+                <p class="tip_titulo">Cada paso, en orden.</p>
+                <p class="tip_texto">Mantén tus productos al día y tu negocio en movimiento.</p>
+            </div>
+
+            <div class="sidebar_bottom">
+                <p class="sidebar_foot">Paso · Tu negocio, un paso adelante.</p>
+            </div>
+        </aside>
+
+        <div class="main">
+            <header class="topbar" id="topbar">
+                <nav class="breadcrumb">
+                    <a href="app.html">Mi negocio</a>
+                    <span>/</span>
+                    <span aria-current="page">Productos</span>
+                </nav>
+
+                <div class="topbar_right">
+                    <div class="user">
+                        <div class="user_info">
+                            <strong id="usuario_email"></strong>
+                            <span id="usuario_rol"></span>
+                        </div>
+                        <span class="avatar" id="usuario_avatar"></span>
+                    </div>
+                    <button type="button" class="btn btn_secundario btn--sm" id="btn_salir">Cerrar sesión</button>
+                </div>
+            </header>
+
+            <main class="content" id="contenido">
+
+                <!-- Mensajes de éxito o error -->
+                <p class="aviso" id="aviso" hidden></p>
+
+                <!-- ==================== VISTA: LISTADO ==================== -->
+                <section id="vista_listado">
+                    <div class="page_head">
+                        <div>
+                            <h1>Productos</h1>
+                            <p class="page_head_sub">Tu inventario, siempre un paso adelante.</p>
+                        </div>
+                        <button type="button" class="btn btn_primary" id="btn_crear">Crear producto</button>
+                    </div>
+
+                    <!-- Resumen -->
+                    <section class="stats">
+                        <article class="stat">
+                            <span class="stat_icon">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>
+                            </span>
+                            <div>
+                                <p class="stat_label">Productos activos</p>
+                                <p class="stat_value" id="stat_productos">0</p>
+                            </div>
+                        </article>
+                        <article class="stat">
+                            <span class="stat_icon">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>
+                            </span>
+                            <div>
+                                <p class="stat_label">Pares disponibles</p>
+                                <p class="stat_value" id="stat_pares">0</p>
+                            </div>
+                        </article>
+                        <article class="stat">
+                            <span class="stat_icon stat_icon_alerta">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18h.01"/></svg>
+                            </span>
+                            <div>
+                                <p class="stat_label">Stock bajo</p>
+                                <p class="stat_value" id="stat_bajo">0 productos</p>
+                            </div>
+                        </article>
+                    </section>
+
+                    <!-- Filtros -->
+                    <form class="filters" id="filtros" onsubmit="return false">
+                        <div class="search">
+                            <svg class="search_icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+                            <input type="search" id="buscar" aria-label="Buscar productos" placeholder="Buscar por nombre, referencia o marca" autocomplete="off">
+                        </div>
+
+                        <div class="select">
+                            <select id="f-categoria" aria-label="Filtrar por categoría">
+                                <option value="">Categoría</option>
+                                <option value="Tenis">Tenis</option>
+                                <option value="Mocasines">Mocasines</option>
+                                <option value="Sandalias">Sandalias</option>
+                                <option value="Botas">Botas</option>
+                            </select>
+                        </div>
+
+                        <div class="select">
+                            <select id="f-marca" aria-label="Filtrar por marca">
+                                <option value="">Marca</option>
+                                <option value="Paso">Paso</option>
+                                <option value="Andina">Andina</option>
+                                <option value="Solé">Solé</option>
+                            </select>
+                        </div>
+
+                        <div class="select">
+                            <select id="f-existencias" aria-label="Filtrar por existencias">
+                                <option value="">Existencias</option>
+                                <option value="disponible">Disponible</option>
+                                <option value="bajo">Stock bajo</option>
+                            </select>
+                        </div>
+                    </form>
+
+                    <div class="info_listado">
+                        <p id="contador">Cargando productos...</p>
+                        <p class="info_listado_orden">Ordenar por: más recientes</p>
+                    </div>
+
+                    <section class="grid" id="listado"></section>
+                    <p class="empty" id="vacio" hidden>No hay productos que coincidan con tu búsqueda.</p>
+
+                    <footer class="paginas">
+                        <p id="paginacion"></p>
+                        <div class="paginacion_btns">
+                            <button type="button" class="btn btn_secundario btn--sm" id="btn_anterior">Anterior</button>
+                            <button type="button" class="btn btn_secundario btn--sm" id="btn_siguiente">Siguiente</button>
+                        </div>
+                    </footer>
+                </section>
+
+                <!-- ==================== VISTA: FORMULARIO (crear y editar) ==================== -->
+                <section id="vista_formulario" hidden>
+
+                    <button type="button" class="back_link" id="btn_volver">&larr; Volver a productos</button>
+
+                    <div class="page_head page_head_simple">
+                        <div>
+                            <h1 id="form_titulo">Crear producto</h1>
+                            <p class="page_head_sub" id="form_subtitulo">Añade un nuevo par a tu inventario.</p>
+                        </div>
+                    </div>
+
+                    <form class="form_card" id="form_producto" novalidate>
+
+                        <section class="form_main">
+
+                            <div class="form_section_head">
+                                <h2>Información del producto</h2>
+                                <p class="req_note">* Campos obligatorios</p>
+                            </div>
+
+                            <div class="form_grid form_grid_page">
+                                <div class="campo">
+                                    <label for="p_ref">Referencia *</label>
+                                    <input type="text" id="p_ref" name="ref" placeholder="Ej. PAS-004" autocomplete="off">
+                                    <p class="campo_error" id="err_p_ref"></p>
+                                </div>
+
+                                <div class="campo">
+                                    <label for="p_nombre">Nombre *</label>
+                                    <input type="text" id="p_nombre" name="nombre" placeholder="Nombre del producto" autocomplete="off">
+                                    <p class="campo_error" id="err_p_nombre"></p>
+                                </div>
+
+                                <div class="campo campo_ancho">
+                                    <label for="p_descripcion">Descripción *</label>
+                                    <input type="text" id="p_descripcion" name="descripcion" placeholder="Ej: Tenis cómodo de uso diario." autocomplete="off">
+                                    <p class="campo_error" id="err_p_descripcion"></p>
+                                </div>
+
+                                <div class="campo">
+                                    <label for="p_categoria">Categoría *</label>
+                                    <select id="p_categoria" name="categoria">
+                                        <option value="">Selecciona una categoría</option>
+                                        <option value="Tenis">Tenis</option>
+                                        <option value="Mocasines">Mocasines</option>
+                                        <option value="Sandalias">Sandalias</option>
+                                        <option value="Botas">Botas</option>
+                                    </select>
+                                    <p class="campo_error" id="err_p_categoria"></p>
+                                </div>
+
+                                <div class="campo">
+                                    <label for="p_marca">Marca *</label>
+                                    <select id="p_marca" name="marca">
+                                        <option value="">Selecciona una marca</option>
+                                        <option value="Paso">Paso</option>
+                                        <option value="Andina">Andina</option>
+                                        <option value="Solé">Solé</option>
+                                    </select>
+                                    <p class="campo_error" id="err_p_marca"></p>
+                                </div>
+
+                                <div class="campo">
+                                    <label for="p_talla">Talla *</label>
+                                    <input type="number" id="p_talla" name="talla" placeholder="35 a 45" autocomplete="off" inputmode="numeric">
+                                    <p class="campo_error" id="err_p_talla"></p>
+                                </div>
+
+                                <div class="campo">
+                                    <label for="p_color">Color *</label>
+                                    <input type="text" id="p_color" name="color" placeholder="Ej: Blanco / verde" autocomplete="off">
+                                    <p class="campo_error" id="err_p_color"></p>
+                                </div>
+
+                                <div class="campo">
+                                    <label for="p_cantidad">Cantidad *</label>
+                                    <input type="number" id="p_cantidad" name="cantidad" placeholder="0" autocomplete="off" inputmode="numeric">
+                                    <p class="campo_error" id="err_p_cantidad"></p>
+                                </div>
+
+                                <div class="campo">
+                                    <label for="p_compra">Precio de compra *</label>
+                                    <input type="text" id="p_compra" name="compra" placeholder="$ 109.900 COP" autocomplete="off" inputmode="numeric">
+                                    <p class="campo_error" id="err_p_compra"></p>
+                                </div>
+
+                                <div class="campo">
+                                    <label for="p_venta">Precio de venta *</label>
+                                    <input type="text" id="p_venta" name="venta" placeholder="$ 189.900 COP" autocomplete="off" inputmode="numeric">
+                                    <p class="campo_error" id="err_p_venta"></p>
+                                </div>
+
+                            </div>
+
+                            <p class="form_hint">Precios en pesos colombianos (COP). La cantidad corresponde a pares disponibles.</p>
+                        </section>
+
+                        <aside class="photo_panel">
+                            <div class="photo_upload_card">
+                                <h2>Imagen del producto</h2>
+                                <p class="photo_panel_sub">Una buena foto facilita cada venta.</p>
+
+                                <div class="foto_vacia" id="foto_vacia">
+                                    <span class="foto_upload_icon" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24" fill="none">
+                                            <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v4A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </span>
+                                    <strong>Sube una imagen del producto</strong>
+                                    <span>Elige una imagen desde tu dispositivo.</span>
+                                    <button type="button" class="btn btn_secundario" id="btn_subir_foto">Seleccionar imagen</button>
+                                </div>
+
+                                <div class="foto_cargada" id="foto_cargada" hidden>
+                                    <div class="preview" id="preview">
+                                        <img id="preview_img" alt="Vista previa del producto">
+                                    </div>
+                                    <p class="foto_nombre" id="foto_nombre"></p>
+                                    <p class="foto_requisitos">JPG, PNG, WebP o GIF · Hasta 5 MB · Recomendado: 1.200 × 1.200 px</p>
+                                    <div class="foto_acciones">
+                                        <button type="button" class="btn btn_secundario" id="btn_cambiar_foto">Cambiar imagen</button>
+                                        <button type="button" class="btn btn_secundario" id="btn_quitar_foto">Quitar</button>
+                                    </div>
+                                </div>
+
+                                <input type="file" id="archivo_foto" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+                                <div class="campo foto_input_hidden">
+                                    <input type="hidden" id="p_foto" name="foto">
+                                    <p class="campo_error" id="err_p_foto"></p>
+                                </div>
+                            </div>
+                        </aside>
+
+                        <div class="form_foot">
+                            <p id="estado">Los cambios se guardarán al confirmar.</p>
+                            <div class="form_foot_btns">
+                                <button type="button" class="btn btn_secundario" id="btn_cancelar">Cancelar</button>
+                                <button type="submit" class="btn btn_primary" id="btn_guardar">Crear producto</button>
+                            </div>
+                        </div>
+                    </form>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Ventana para confirmar eliminación -->
+    <div class="modal" id="modal" hidden>
+        <div class="modal_caja" role="dialog" aria-modal="true" aria-labelledby="modal_titulo">
+            <p class="modal_aviso">Acción irreversible</p>
+            <h2 id="modal_titulo">¿Eliminar producto?</h2>
+            <p id="modal_texto"></p>
+            <p class="modal_nota">Esta acción no se puede deshacer. No podrás recuperar la información.</p>
+            <div class="modal_btns">
+                <button type="button" class="btn btn_secundario" id="modal_cancelar">Cancelar</button>
+                <button type="button" class="btn btn_peligro_solido" id="modal_eliminar">Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/sesion.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/services/api.js"></script>
+    <script src="js/services/productos.service.js"></script>
+    <script src="js/pages/productos.page.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ingresar · Paso Zapatería</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/stylesCreate.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+    <main class="auth">
+        <section class="auth_showcase" aria-label="Presentación de Paso Zapatería">
+            <a class="auth_marca" href="index.html" aria-label="Paso Zapatería, inicio">
+                <span class="auth_marca_icon" aria-hidden="true">p</span>
+                <span class="auth_marca_texto">
+                    <strong>paso</strong>
+                    <small>ZAPATERÍA</small>
+                </span>
+            </a>
+
+            <div class="auth_showcase_copy">
+                <span class="auth_kicker">Tu tienda, en equilibrio</span>
+                <h1>Cada par cuenta.<br>Cada paso también.</h1>
+                <p>Inventario ordenado, ventas ágiles y clientes que vuelven. Todo lo que tu zapatería necesita, en un mismo lugar.</p>
+                <ul class="auth_features">
+                    <li><span aria-hidden="true">✓</span> Inventario</li>
+                    <li><span aria-hidden="true">✓</span> Ventas</li>
+                    <li><span aria-hidden="true">✓</span> Reportes</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="auth_main">
+            <header class="auth_topline">
+                <span>Sistema de inventario y ventas</span>
+                <span class="auth_badge">Demostración</span>
+            </header>
+
+            <div class="auth_content">
+                <div class="auth_heading">
+                    <h2 id="auth_titulo">Un buen día empieza aquí.</h2>
+                    <p id="auth_subtitulo">Ingresa a Paso y sigue haciendo crecer tu tienda.</p>
+                </div>
+
+                <p class="aviso" id="auth_aviso" hidden></p>
+
+                <form class="auth_form" id="form_login" novalidate>
+                    <div class="campo">
+                        <label for="login_email">Usuario</label>
+                        <input type="email" id="login_email" name="email" placeholder="correo@ejemplo.com" autocomplete="username">
+                        <p class="campo_hint">Usuario o correo asignado por tu administrador</p>
+                        <p class="campo_error" id="err_login_email"></p>
+                    </div>
+
+                    <div class="campo">
+                        <label for="login_password">Contraseña</label>
+                        <input type="password" id="login_password" name="password" placeholder="Tu contraseña" autocomplete="current-password">
+                        <p class="campo_error" id="err_login_password"></p>
+                    </div>
+
+                    <button type="submit" class="btn btn_primary auth_btn" id="btn_login">
+                        <span aria-hidden="true">→</span> Iniciar sesión
+                    </button>
+                </form>
+
+                <div class="auth_access_note" id="auth_access_note">
+                    <strong>Acceso seguro, según tu rol</strong>
+                    <p>Los permisos de administrador y vendedor dependen del rol asignado a tu cuenta.</p>
+                </div>
+
+                <div class="auth_switch" id="auth_switch_login">
+                    ¿Aún no tienes cuenta?
+                    <button type="button" id="tab_registro">Crear cuenta</button>
+                </div>
+
+                <form class="auth_form" id="form_registro" novalidate hidden>
+                    <div class="campo">
+                        <label for="reg_email">Correo</label>
+                        <input type="email" id="reg_email" name="email" placeholder="correo@ejemplo.com" autocomplete="username">
+                        <p class="campo_error" id="err_reg_email"></p>
+                    </div>
+
+                    <div class="campo">
+                        <label for="reg_password">Contraseña</label>
+                        <input type="password" id="reg_password" name="password" placeholder="Mínimo 6 caracteres" autocomplete="new-password">
+                        <p class="campo_error" id="err_reg_password"></p>
+                    </div>
+
+                    <button type="submit" class="btn btn_primary auth_btn" id="btn_registro">Crear cuenta</button>
+                </form>
+
+                <div class="auth_switch" id="auth_switch_registro" hidden>
+                    ¿Ya tienes cuenta?
+                    <button type="button" id="tab_login">Iniciar sesión</button>
+                </div>
+            </div>
+
+            <footer class="auth_footer">
+                <span>Paso Zapatería · Bogotá, Colombia</span>
+                <span>¿Necesitas acceso? Contacta al administrador de tu tienda.</span>
+            </footer>
+        </section>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/sesion.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/services/api.js"></script>
+    <script src="js/services/auth.service.js"></script>
+    <script src="js/pages/login.page.js"></script>
+</body>
+
+</html>

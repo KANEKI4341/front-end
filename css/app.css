@@ -1,0 +1,62 @@
+/* Detalles propios de app.html (el CRUD) que no estaban en los otros CSS */
+
+/* Mensajes arriba de la página (éxito / error) */
+.aviso {
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--green-100);
+    color: var(--green-700);
+    font-size: 13px;
+}
+
+.aviso.is-error {
+    background: var(--red-100);
+    color: var(--red-600);
+}
+
+/* Botones + y - de existencias (usan PATCH) */
+.stock_control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.stock_btn {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--white);
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1;
+    color: var(--texto);
+    cursor: pointer;
+}
+
+.stock_btn:hover:not(:disabled) {
+    background: var(--green-50);
+    border-color: var(--green-700);
+}
+
+.stock_btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+/* Botón "volver" del formulario (es un button, no un enlace) */
+button.back_link {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+}
+
+.cargando {
+    padding: 24px 0;
+    text-align: center;
+    color: var(--muted);
+}
